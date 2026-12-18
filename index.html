@@ -130,22 +130,55 @@
     }
     .cta-mini:hover { background: var(--gold-400); transform: translateY(-1px); }
 
-    /* Floating Scroll-Reactive Paint Bucket */
+    /* Paint Wash Overlay */
+    .paint-wash-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.18;
+      background: radial-gradient(circle at 20% 30%, #c89a45, transparent 65%);
+      transition: background 0.6s ease;
+    }
+
+    /* Floating Scroll-Reactive Pouring Paint Bucket */
     .floating-bucket {
       position: fixed;
       top: 50%;
-      left: 5%;
-      width: 118px;
-      height: 118px;
+      left: 4%;
+      width: 140px;
+      height: 210px;
       z-index: 600;
       pointer-events: none;
-      transform: translate3d(0, -50%, 0) rotate(-10deg);
+      transform: translate3d(0, -50%, 0);
+      transform-origin: center top;
       transition: transform 0.16s linear;
       filter: drop-shadow(0 22px 26px rgba(11, 36, 28, 0.34));
     }
-    html[dir="ltr"] .floating-bucket { left: auto; right: 5%; }
+    html[dir="ltr"] .floating-bucket { left: auto; right: 4%; }
+    #bucketBody {
+      transform-origin: 88px 80px;
+      transition: transform 0.25s ease-out;
+    }
+    #paintStream {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      transition: stroke-dashoffset 0.2s linear, stroke 0.5s ease;
+    }
+    #paintDrop1, #paintDrop2, #paintSurface {
+      transition: fill 0.5s ease;
+    }
     @media (max-width: 900px) {
-      .floating-bucket { width: 72px; height: 72px; top: auto; bottom: 18px; left: 14px !important; right: auto !important; transform: none !important; opacity: 0.9; }
+      .floating-bucket {
+        width: 82px;
+        height: 124px;
+        top: auto;
+        bottom: 12px;
+        left: 12px !important;
+        right: auto !important;
+        transform: none !important;
+        opacity: 0.92;
+      }
       nav { display: none; }
     }
 
@@ -238,6 +271,7 @@
       object-fit: contain;
       margin: 0 auto 14px;
       display: block;
+      border-radius: 20px;
     }
     .logo-fallback {
       width: 150px;
@@ -559,17 +593,21 @@
   </style>
 </head>
 <body>
+  <div class="paint-wash-overlay" id="paintWash"></div>
 
-  <!-- Floating Scroll-Reactive Paint Bucket -->
+  <!-- Floating Scroll-Reactive Pouring Paint Bucket -->
   <div class="floating-bucket" id="floatingBucket" aria-hidden="true">
-    <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M26 42C26 20 114 20 114 42" stroke="#d9b161" stroke-width="5" stroke-linecap="round"/>
-      <path d="M28 46L37 114C38.5 123 101.5 123 103 114L112 46H28Z" fill="#11362a" stroke="#d9b161" stroke-width="3.5"/>
-      <ellipse cx="70" cy="46" rx="42" ry="11" fill="#194d3b" stroke="#d9b161" stroke-width="3"/>
-      <ellipse cx="70" cy="46" rx="34" ry="7" fill="#c89a45"/>
-      <path d="M52 51C52 64 49 72 54 78C59 84 62 72 62 56" fill="#d9b161"/>
-      <path d="M84 51C84 61 88 67 91 63C94 59 92 53 92 50" fill="#d9b161"/>
-      <text x="70" y="96" text-anchor="middle" fill="#f6f1e7" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14">SIWAN</text>
+    <svg viewBox="0 0 180 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path id="paintStream" d="M88 76 C88 120, 74 150, 82 220 C85 245, 72 260, 78 278" stroke="#c89a45" stroke-width="14" stroke-linecap="round" opacity="0.92"/>
+      <circle id="paintDrop1" cx="76" cy="215" r="7" fill="#c89a45"/>
+      <circle id="paintDrop2" cx="84" cy="255" r="5" fill="#c89a45"/>
+      <g id="bucketBody">
+        <path d="M40 48C40 22 136 22 136 48" stroke="#d9b161" stroke-width="5" stroke-linecap="round"/>
+        <path d="M42 52L52 122C54 132 122 132 124 122L134 52H42Z" fill="#11362a" stroke="#d9b161" stroke-width="3.5"/>
+        <ellipse cx="88" cy="52" rx="46" ry="12" fill="#194d3b" stroke="#d9b161" stroke-width="3"/>
+        <ellipse id="paintSurface" cx="88" cy="52" rx="37" ry="8" fill="#c89a45"/>
+        <text x="88" y="102" text-anchor="middle" fill="#f6f1e7" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14">SIWAN</text>
+      </g>
     </svg>
   </div>
 
@@ -621,8 +659,8 @@
       <a href="#solution" class="strip-item" data-i18n="strip2">4 في 1 حماية متكاملة</a>
       <a href="#products" class="strip-item" data-i18n="strip3">VOC-Free صديق للبيئة</a>
       <a href="#achievements" class="strip-item" data-i18n="strip4">إنجازات</a>
-      <a href="#contact" class="strip-item" data-i18n="strip5">التواصل
-</div>
+      <a href="#contact" class="strip-item" data-i18n="strip5">التواصل</a>
+    </div>
   </div>
 
   <!-- Problem -->
@@ -687,7 +725,8 @@
       </div>
     </div>
   </section>
-<!-- Products -->
+
+  <!-- Products -->
   <section class="products" id="products">
     <div class="container">
       <span class="eyebrow eyebrow-light" data-i18n="prodEyebrow">أنواع المنتجات</span>
@@ -1010,16 +1049,50 @@
     humSlider.addEventListener('input', updateSensor);
     updateSensor();
 
-    // Floating Paint Bucket Scroll Motion
+    // Floating Paint Bucket Pouring + Screen Color Change on Scroll
     const bucket = document.getElementById('floatingBucket');
+    const bucketBody = document.getElementById('bucketBody');
+    const paintStream = document.getElementById('paintStream');
+    const paintSurface = document.getElementById('paintSurface');
+    const paintDrop1 = document.getElementById('paintDrop1');
+    const paintDrop2 = document.getElementById('paintDrop2');
+    const paintWash = document.getElementById('paintWash');
+
+    const paintColors = [
+      '#c89a45',
+      '#2a7a5c',
+      '#194d3b',
+      '#b8893a',
+      '#4f8a5b',
+      '#c89a45',
+      '#11362a'
+    ];
+
     window.addEventListener('scroll', () => {
-      if (window.innerWidth <= 900) return;
       const scrollMax = document.documentElement.scrollHeight - window.innerHeight;
       const progress = scrollMax > 0 ? window.scrollY / scrollMax : 0;
-      const yOffset = (progress - 0.5) * 42;
-      const tilt = Math.sin(progress * Math.PI * 3) * 14;
-      const xOffset = Math.sin(progress * Math.PI * 2) * 18;
-      bucket.style.transform = `translate3d(${xOffset}px, calc(-50% + ${yOffset}vh), 0) rotate(${tilt}deg)`;
+
+      const colorIndex = Math.min(
+        paintColors.length - 1,
+        Math.floor(progress * paintColors.length)
+      );
+      const activeColor = paintColors[colorIndex];
+
+      paintSurface.setAttribute('fill', activeColor);
+      paintStream.setAttribute('stroke', activeColor);
+      paintDrop1.setAttribute('fill', activeColor);
+      paintDrop2.setAttribute('fill', activeColor);
+      paintWash.style.background = `radial-gradient(circle at 20% 30%, ${activeColor}, transparent 65%)`;
+
+      if (window.innerWidth > 900) {
+        const yOffset = (progress - 0.5) * 38;
+        const tilt = Math.min(34, progress * 48);
+        bucket.style.transform = `translate3d(0, calc(-50% + ${yOffset}vh), 0)`;
+        bucketBody.style.transform = `rotate(${tilt}deg)`;
+      }
+
+      const dashOffset = Math.max(0, 220 - progress * 260);
+      paintStream.style.strokeDashoffset = dashOffset;
     }, { passive: true });
 
     // Scroll Reveal
@@ -1032,3 +1105,4 @@
   </script>
 </body>
 </html>
+
