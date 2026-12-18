@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIWAN | صوان — حماية حيوية ذكية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-950: #0b241c;
+      --emerald-900: #11362a;
+      --emerald-800: #194d3b;
+      --emerald-600: #2a7a5c;
+      --sand-100: #f6f1e7;
+      --sand-200: #ece3d2;
+      --sand-300: #dfd2b8;
+      --gold-500: #c89a45;
+      --gold-400: #d9b161;
+      --ink: #13221c;
+      --muted: #52665e;
+      --white: #ffffff;
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --shadow-soft: 0 24px 60px rgba(11, 36, 28, 0.14);
+      --transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background: var(--sand-100);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1160px, calc(100% - 28px));
+      background: rgba(11, 36, 28, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      z-index: 1000;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      padding: 3px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--emerald-950);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: rgba(255,255,255,0.86);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--gold-400); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-btn, .cta-mini {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      transition: var(--transition);
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.12);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .lang-btn:hover { background: rgba(255,255,255,0.22); }
+    .cta-mini {
+      background: var(--gold-500);
+      color: var(--emerald-950);
+      text-decoration: none;
+    }
+    .cta-mini:hover { background: var(--gold-400); transform: translateY(-1px); }
+
+    /* Floating Scroll-Reactive Paint Bucket */
+    .floating-bucket {
+      position: fixed;
+      top: 50%;
+      left: 5%;
+      width: 118px;
+      height: 118px;
+      z-index: 600;
+      pointer-events: none;
+      transform: translate3d(0, -50%, 0) rotate(-10deg);
+      transition: transform 0.16s linear;
+      filter: drop-shadow(0 22px 26px rgba(11, 36, 28, 0.34));
+    }
+    html[dir="ltr"] .floating-bucket { left: auto; right: 5%; }
+    @media (max-width: 900px) {
+      .floating-bucket { width: 72px; height: 72px; top: auto; bottom: 18px; left: 14px !important; right: auto !important; transform: none !important; opacity: 0.9; }
+      nav { display: none; }
+    }
+
+    /* Sections */
+    section {
+      min-height: 100vh;
+      padding: 120px 24px 80px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .container {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+    .eyebrow-dark { background: rgba(200, 154, 69, 0.16); color: var(--gold-400); border: 1px solid rgba(200,154,69,0.35); }
+    .eyebrow-light { background: rgba(17, 54, 42, 0.08); color: var(--emerald-800); border: 1px solid rgba(17,54,42,0.16); }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 80% 20%, #1d5742 0%, var(--emerald-950) 62%);
+      color: var(--white);
+      padding-top: 135px;
+      padding-bottom: 100px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.18;
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--gold-400); }
+    .hero p {
+      font-size: 1.12rem;
+      color: rgba(255,255,255,0.82);
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+    .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+    .btn-gold { background: var(--gold-500); color: var(--emerald-950); }
+    .btn-gold:hover { background: var(--gold-400); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.34); }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    .hero-logo-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius-lg);
+      padding: 40px 28px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-soft);
+    }
+    .hero-logo-card img {
+      max-width: 220px;
+      max-height: 220px;
+      object-fit: contain;
+      margin: 0 auto 14px;
+      display: block;
+    }
+    .logo-fallback {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 16px;
+      border-radius: 36px;
+      background: linear-gradient(145deg, var(--emerald-800), var(--emerald-950));
+      border: 2px solid var(--gold-400);
+      display: grid;
+      place-items: center;
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--gold-400);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+    .hero-logo-card h3 { font-size: 1.35rem; margin-bottom: 6px; }
+    .hero-logo-card span { color: rgba(255,255,255,0.72); font-size: 0.92rem; }
+
+    /* Quick Strip */
+    .quick-strip {
+      position: relative;
+      margin-top: -36px;
+      z-index: 20;
+      padding: 0 24px;
+    }
+    .strip-inner {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 22px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--sand-300);
+    }
+    .strip-item {
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--emerald-900);
+      text-decoration: none;
+      padding: 10px 8px;
+      border-radius: 14px;
+      transition: background 0.25s;
+    }
+    .strip-item:hover { background: var(--sand-100); color: var(--gold-500); }
+
+    /* Section Headers */
+    .section-title {
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      font-weight: 900;
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+    .section-sub {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 42px;
+    }
+
+    /* Problem */
+    .problem { background: var(--sand-100); }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--sand-300);
+      border-radius: var(--radius-md);
+      padding: 26px 22px;
+      box-shadow: 0 10px 30px rgba(11, 36, 28, 0.05);
+      transition: var(--transition);
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-soft); }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(17, 54, 42, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--emerald-900); }
+    .card p { font-size: 0.95rem; color: var(--muted); }
+
+    /* Solution */
+    .solution {
+      background: linear-gradient(160deg, var(--emerald-900) 0%, var(--emerald-950) 100%);
+      color: var(--white);
+    }
+    .solution .section-sub { color: rgba(255,255,255,0.78); }
+    .solution-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .sol-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius-lg);
+      padding: 34px 30px;
+      backdrop-filter: blur(8px);
+    }
+    .sol-num {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--gold-400);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .sol-card h3 { font-size: 1.5rem; margin-bottom: 12px; }
+    .sol-card p { color: rgba(255,255,255,0.82); margin-bottom: 16px; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+    .pill-list li {
+      background: rgba(200,154,69,0.16);
+      border: 1px solid rgba(200,154,69,0.34);
+      color: var(--gold-400);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Products */
+    .products { background: var(--sand-200); }
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--sand-300);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+    }
+    .product-media {
+      height: 260px;
+      background: linear-gradient(135deg, var(--emerald-900), var(--emerald-600));
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .product-media img { width: 100%; height: 100%; object-fit: cover; }
+    .media-fallback {
+      text-align: center;
+      color: var(--white);
+      padding: 20px;
+    }
+    .media-fallback strong { display: block; font-size: 1.25rem; margin-bottom: 4px; }
+    .media-fallback span { font-size: 0.85rem; opacity: 0.8; }
+    .product-body { padding: 28px; flex: 1; }
+    .product-body h3 { font-size: 1.45rem; color: var(--emerald-950); margin-bottom: 10px; }
+    .product-body p { color: var(--muted); margin-bottom: 16px; }
+    .meta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 14px;
+      border-top: 1px solid var(--sand-200);
+      font-size: 0.92rem;
+    }
+
+    /* Smart Sensor Simulator */
+    .sensor-section { background: var(--sand-100); }
+    .sensor-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .sim-box {
+      background: var(--emerald-950);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .lcd-screen {
+      background: #98b44c;
+      color: #16240c;
+      border: 8px solid #1e2a24;
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      margin-bottom: 24px;
+      box-shadow: inset 0 4px 12px rgba(0,0,0,0.3);
+      direction: ltr;
+      text-align: left;
+    }
+    .lcd-line { font-size: clamp(0.95rem, 2vw, 1.15rem); letter-spacing: 0.04em; line-height: 1.6; }
+    .slider-group { margin-bottom: 18px; }
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold-500);
+      cursor: pointer;
+    }
+    .dose-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .dose-pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(200,154,69,0.35);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .dose-pill small { display: block; color: rgba(255,255,255,0.72); font-size: 0.82rem; }
+    .dose-pill strong { font-size: 1.5rem; color: var(--gold-400); }
+    .proto-photo {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--emerald-900);
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+    .proto-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Achievements */
+    .achievements { background: var(--white); }
+    .ach-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+    .ach-card {
+      background: var(--sand-100);
+      border: 1px solid var(--sand-300);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+    }
+    .ach-card .trophy { font-size: 1.8rem; margin-bottom: 8px; display: block; }
+    .ach-card h3 { font-size: 1rem; color: var(--emerald-950); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .gallery-item {
+      height: 200px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--emerald-800), var(--emerald-950));
+      display: grid;
+      place-items: center;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Contact / Footer */
+    .contact {
+      min-height: 55vh;
+      background: var(--emerald-950);
+      color: var(--white);
+      text-align: center;
+      padding: 90px 24px 50px;
+    }
+    .contact-box {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin: 28px 0 40px;
+    }
+    .contact-link {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: var(--white);
+      text-decoration: none;
+      padding: 16px 28px;
+      border-radius: 18px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: var(--transition);
+    }
+    .contact-link:hover { background: var(--gold-500); color: var(--emerald-950); transform: translateY(-2px); }
+    .copyright { color: rgba(255,255,255,0.55); font-size: 0.88rem; }
+
+    /* Reveal Animations */
+    .reveal { opacity: 0; transform: translateY(28px); transition: 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .solution-grid, .products-grid, .sensor-grid { grid-template-columns: 1fr; }
+      .problem-grid, .ach-list, .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .strip-inner { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .problem-grid, .ach-list, .gallery-grid, .dose-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Scroll-Reactive Paint Bucket -->
+  <div class="floating-bucket" id="floatingBucket" aria-hidden="true">
+    <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M26 42C26 20 114 20 114 42" stroke="#d9b161" stroke-width="5" stroke-linecap="round"/>
+      <path d="M28 46L37 114C38.5 123 101.5 123 103 114L112 46H28Z" fill="#11362a" stroke="#d9b161" stroke-width="3.5"/>
+      <ellipse cx="70" cy="46" rx="42" ry="11" fill="#194d3b" stroke="#d9b161" stroke-width="3"/>
+      <ellipse cx="70" cy="46" rx="34" ry="7" fill="#c89a45"/>
+      <path d="M52 51C52 64 49 72 54 78C59 84 62 72 62 56" fill="#d9b161"/>
+      <path d="M84 51C84 61 88 67 91 63C94 59 92 53 92 50" fill="#d9b161"/>
+      <text x="70" y="96" text-anchor="middle" fill="#f6f1e7" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14">SIWAN</text>
+    </svg>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <a href="#hero" class="brand">
+      <img src="logo.png" alt="SIWAN" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+      <span class="brand-badge" style="display:none;">S</span>
+      <span data-i18n="brandName">صوان | SIWAN</span>
+    </a>
+    <nav>
+      <a href="#problem" data-i18n="navProblem">المشكلة</a>
+      <a href="#solution" data-i18n="navSolution">الحلول</a>
+      <a href="#products" data-i18n="navProducts">المنتجات</a>
+      <a href="#sensor" data-i18n="navSensor">الحساس الذكي</a>
+      <a href="#achievements" data-i18n="navAchievements">الإنجازات</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-btn" id="langToggle" type="button">EN</button>
+      <a href="#contact" class="cta-mini" data-i18n="navContact">التواصل</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="reveal visible">
+        <span class="eyebrow eyebrow-dark" data-i18n="heroBadge">مواد دائرية عُمانية × حساسات ذكية</span>
+        <h1 data-i18n="heroTitle">حماية حيوية ذكية..<br><span>من الطبيعة العُمانية.</span></h1>
+        <p data-i18n="heroDesc">نحوّل المخلفات النباتية المحلية ومستخلص اللبان العُماني إلى حلول حماية خالية من المركبات العضوية المتطايرة (VOC-free)، مدعومة بحساسات ذكية وتحليل بالذكاء الاصطناعي.</p>
+        <div class="btn-row">
+          <a href="#solution" class="btn btn-gold" data-i18n="heroCta1">استكشف الحلول</a>
+          <a href="#contact" class="btn btn-outline" data-i18n="heroCta2">تواصل معنا</a>
+        </div>
+      </div>
+      <div class="hero-logo-card reveal visible">
+        <img src="logo.png" alt="SIWAN Logo" onerror="this.style.display='none'; document.getElementById('heroLogoFallback').style.display='grid';" />
+        <div class="logo-fallback" id="heroLogoFallback" style="display:none;">SIWAN</div>
+        <h3 data-i18n="logoCardTitle">صوان — SIWAN</h3>
+        <span data-i18n="logoCardSub">طلاء حيوي 4 في 1 | إضافة بودرة | قياس ذكي</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Strip -->
+  <div class="quick-strip">
+    <div class="strip-inner">
+      <a href="#sensor" class="strip-item" data-i18n="strip1">جاهزية مخبرية</a>
+      <a href="#solution" class="strip-item" data-i18n="strip2">4 في 1 حماية متكاملة</a>
+      <a href="#products" class="strip-item" data-i18n="strip3">VOC-Free صديق للبيئة</a>
+      <a href="#achievements" class="strip-item" data-i18n="strip4">إنجازات</a>
+      <a href="#contact" class="strip-item" data-i18n="strip5">التواصل
+</div>
+  </div>
+
+  <!-- Problem -->
+  <section class="problem" id="problem">
+    <div class="container">
+      <span class="eyebrow eyebrow-light" data-i18n="probEyebrow">المشكلة</span>
+      <h2 class="section-title reveal" data-i18n="probTitle">تحدي الأجواء الحارة والرطبة</h2>
+      <p class="section-sub reveal" data-i18n="probSub">في المناخات الحارة والرطبة، تعاني المباني والمنشآت المعدنية من أربعة تحديات مستمرة، مما يضطر الملاك والمقاولين لشراء عدة منتجات كيميائية منفصلة ومستوردة ترفع التكلفة وتُنتج انبعاثات ضارة.</p>
+      <div class="problem-grid">
+        <div class="card reveal">
+          <div class="card-icon">🌡️</div>
+          <h3 data-i18n="p1t">ارتفاع أحمال التبريد</h3>
+          <p data-i18n="p1d">تراكم الحرارة على الأسطح والجدران يرفع استهلاك الطاقة والتكييف.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🧱</div>
+          <h3 data-i18n="p2t">التشققات الدقيقة</h3>
+          <p data-i18n="p2d">تمدد وتقلص الأسطح بسبب الحرارة يسبب تشققات تتسرب منها الرطوبة.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🦠</div>
+          <h3 data-i18n="p3t">تكوّن العفن</h3>
+          <p data-i18n="p3d">الرطوبة العالية تهيئ بيئة مناسبة لنمو الفطريات وتدهور المظهر والصحة.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">⚙️</div>
+          <h3 data-i18n="p4t">الصدأ والتآكل</h3>
+          <p data-i18n="p4d">تأثر المنشآت والأسطح المعدنية بالعوامل الجوية يقلل عمرها الافتراضي.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution -->
+  <section class="solution" id="solution">
+    <div class="container">
+      <span class="eyebrow eyebrow-dark" data-i18n="solEyebrow">الحلّان المتكاملان</span>
+      <h2 class="section-title reveal" data-i18n="solTitle">حماية مادية ذكية من الطبيعة إلى التحليل</h2>
+      <p class="section-sub reveal" data-i18n="solSub">تجمع صوان بين الابتكار في المواد الحيوية الدائرية واستشعار حالة الأسطح بالذكاء الاصطناعي.</p>
+      <div class="solution-grid">
+        <div class="sol-card reveal">
+          <span class="sol-num" data-i18n="s1n">الحل الأول</span>
+          <h3 data-i18n="s1t">المواد الحيوية المركّبة (4 في 1)</h3>
+          <p data-i18n="s1d">بديل مستدام وخالٍ من المركبات العضوية المتطايرة، مصنوع من مخلفات نباتية محلية معاد تدويرها ومستخلص اللبان العُماني.</p>
+          <ul class="pill-list">
+            <li data-i18n="s1p1">عزل حراري</li>
+            <li data-i18n="s1p2">إصلاح ذاتي للتشققات</li>
+            <li data-i18n="s1p3">مقاومة الصدأ</li>
+            <li data-i18n="s1p4">مقاومة العفن</li>
+          </ul>
+        </div>
+        <div class="sol-card reveal">
+          <span class="sol-num" data-i18n="s2n">الحل الثاني</span>
+          <h3 data-i18n="s2t">تكامل الحساسات والذكاء الاصطناعي</h3>
+          <p data-i18n="s2d">تعمل الحساسات أولاً على استشعار وقراءة حالة الأسطح والبيئة (الحرارة والرطوبة ومؤشرات التدهور)، ثم يقوم الذكاء الاصطناعي بتحليل النتائج لتحديد الكمية المطلوبة بدقة.</p>
+          <ul class="pill-list">
+            <li data-i18n="s2p1">قراءة الحرارة والرطوبة</li>
+            <li data-i18n="s2p2">تحليل ذكي</li>
+            <li data-i18n="s2p3">تحديد الجرعة بدقة</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- Products -->
+  <section class="products" id="products">
+    <div class="container">
+      <span class="eyebrow eyebrow-light" data-i18n="prodEyebrow">أنواع المنتجات</span>
+      <h2 class="section-title reveal" data-i18n="prodTitle">صيغتان متكاملتان لكل احتياج</h2>
+      <p class="section-sub reveal" data-i18n="prodSub">صممنا منتجاتنا لتناسب التطبيق المباشر في المشاريع أو الإضافة المرنة مع الأصباغ التجارية الحالية.</p>
+      <div class="products-grid">
+        <article class="product-card reveal">
+          <div class="product-media">
+            <img src="liquid-product.jpg" alt="Bio-Shield 4-in-1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="media-fallback" style="display:none;">
+              <strong>Bio-Shield 4-in-1</strong>
+              <span>liquid-product.jpg</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <h3 data-i18n="pr1t">الطلاء السائل (Bio-Shield 4-in-1)</h3>
+            <p data-i18n="pr1d">طلاء مائي جاهز للتطبيق على الجدران والأسقف والمنشآت المعدنية، يجمع أربع وظائف حماية في طبقة واحدة.</p>
+            <div class="meta-row">
+              <div><strong data-i18n="packLabel">العبوات:</strong> <span data-i18n="pr1pack">5 لتر و20 لتر</span></div>
+              <div><strong data-i18n="audLabel">الفئة المستهدفة:</strong> <span data-i18n="pr1aud">المقاولون، المطورون العقاريون، والمنشآت الصناعية</span></div>
+            </div>
+          </div>
+        </article>
+        <article class="product-card reveal">
+          <div class="product-media" style="background: linear-gradient(135deg, #6e5528, #c89a45);">
+            <img src="powder-product.jpg" alt="Bio-Boost Additive" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="media-fallback" style="display:none;">
+              <strong>Bio-Boost Additive</strong>
+              <span>powder-product.jpg</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <h3 data-i18n="pr2t">البودرة المضافة (Bio-Boost Additive)</h3>
+            <p data-i18n="pr2d">بودرة حيوية جافة تُخلط مع الأصباغ المائية الحالية لترقية أدائها الوقائي مع الحفاظ على لون وصبغ العميل المفضل.</p>
+            <div class="meta-row">
+              <div><strong data-i18n="packLabel2">العبوات:</strong> <span data-i18n="pr2pack">250 غرام و1 كجم</span></div>
+              <div><strong data-i18n="audLabel2">الفئة المستهدفة:</strong> <span data-i18n="pr2aud">محال ومصانع الأصباغ، والدهّانون</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smart Sensor Interactive Demo -->
+  <section class="sensor-section" id="sensor">
+    <div class="container">
+      <span class="eyebrow eyebrow-light" data-i18n="senEyebrow">المحاكاة التفاعلية</span>
+      <h2 class="section-title reveal" data-i18n="senTitle">نموذج الحساس الذكي (ESP32 + DHT22 + LCD)</h2>
+      <p class="section-sub reveal" data-i18n="senSub">حرّك مؤشرَي الحرارة والرطوبة لترى مباشرة كيف يحدّد النظام سُمك الطلاء السائل بالمايكرون (µm) وجرعة البودرة المضافة بالجرام لكل لتر (g/L).</p>
+      <div class="sensor-grid">
+        <div class="sim-box reveal">
+          <div class="lcd-screen">
+            <div class="lcd-line" id="lcdLine1">T: 25.0C  H: 45%</div>
+            <div class="lcd-line" id="lcdLine2">L:150um  P:50g/L</div>
+          </div>
+          <div class="slider-group">
+            <div class="slider-label">
+              <span data-i18n="tempLabel">درجة الحرارة</span>
+              <span id="tempVal">25 °C</span>
+            </div>
+            <input type="range" id="tempSlider" min="15" max="50" value="25" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-label">
+              <span data-i18n="humLabel">الرطوبة النسبية</span>
+              <span id="humVal">45 %</span>
+            </div>
+            <input type="range" id="humSlider" min="20" max="95" value="45" />
+          </div>
+          <div class="dose-cards">
+            <div class="dose-pill">
+              <small data-i18n="liqDoseLabel">سُمك الطلاء السائل</small>
+              <strong id="liqDoseOut">150 µm</strong>
+            </div>
+            <div class="dose-pill">
+              <small data-i18n="powDoseLabel">جرعة البودرة المضافة</small>
+              <strong id="powDoseOut">50 g/L</strong>
+            </div>
+          </div>
+        </div>
+        <div class="proto-photo reveal">
+          <img src="prototype.jpg" alt="SIWAN Prototype" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="media-fallback" style="display:none;">
+            <strong>prototype.jpg</strong>
+            <span data-i18n="protoFallback">ضع صورة النموذج الأولي هنا</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section class="achievements" id="achievements">
+    <div class="container">
+      <span class="eyebrow eyebrow-light" data-i18n="achEyebrow">إنجازاتنا ومشاركاتنا</span>
+      <h2 class="section-title reveal" data-i18n="achTitle">محطات نفخر بها</h2>
+      <div class="ach-list">
+        <div class="ach-card reveal"><span class="trophy">🥇</span><h3 data-i18n="a1">المركز الأول في يوم البحث العلمي</h3></div>
+        <div class="ach-card reveal"><span class="trophy">🥈</span><h3 data-i18n="a2">المركز الثاني في هاكاثونات</h3></div>
+        <div class="ach-card reveal"><span class="trophy">🏆</span><h3 data-i18n="a3">المركز الثاني في المعرض الهندسي</h3></div>
+        <div class="ach-card reveal"><span class="trophy">🌍</span><h3 data-i18n="a4">المشاركة في عدة معارض ومؤتمرات</h3></div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal">
+          <img src="event-1.jpg" alt="Event 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="media-fallback" style="display:none;"><strong>event-1.jpg</strong></div>
+        </div>
+        <div class="gallery-item reveal">
+          <img src="event-2.jpg" alt="Event 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="media-fallback" style="display:none;"><strong>event-2.jpg</strong></div>
+        </div>
+        <div class="gallery-item reveal">
+          <img src="event-3.jpg" alt="Event 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="media-fallback" style="display:none;"><strong>event-3.jpg</strong></div>
+        </div>
+        <div class="gallery-item reveal">
+          <img src="event-4.jpg" alt="Event 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="media-fallback" style="display:none;"><strong>event-4.jpg</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <span class="eyebrow eyebrow-dark" data-i18n="conEyebrow">التواصل</span>
+      <h2 class="section-title" data-i18n="conTitle">تواصل مع فريق صوان</h2>
+      <div class="contact-box">
+        <a href="https://www.instagram.com/siwan1.om/" target="_blank" rel="noopener" class="contact-link">Instagram: @siwan1.om</a>
+        <a href="mailto:siwanoman@gmail.com" class="contact-link">siwanoman@gmail.com</a>
+      </div>
+      <p class="copyright" data-i18n="copy">© 2026 SIWAN (صوان). جميع الحقوق محفوظة.</p>
+    </div>
+  </section>
+
+  <script>
+    const translations = {
+      ar: {
+        brandName: "صوان | SIWAN",
+        navProblem: "المشكلة",
+        navSolution: "الحلول",
+        navProducts: "المنتجات",
+        navSensor: "الحساس الذكي",
+        navAchievements: "الإنجازات",
+        navContact: "التواصل",
+        heroBadge: "مواد دائرية عُمانية × حساسات ذكية",
+        heroTitle: "حماية حيوية ذكية..<br><span>من الطبيعة العُمانية.</span>",
+        heroDesc: "نحوّل المخلفات النباتية المحلية ومستخلص اللبان العُماني إلى حلول حماية خالية من المركبات العضوية المتطايرة (VOC-free)، مدعومة بحساسات ذكية وتحليل بالذكاء الاصطناعي.",
+        heroCta1: "استكشف الحلول",
+        heroCta2: "تواصل معنا",
+        logoCardTitle: "صوان — SIWAN",
+        logoCardSub: "طلاء حيوي 4 في 1 | إضافة بودرة | قياس ذكي",
+        strip1: "جاهزية مخبرية",
+        strip2: "4 في 1 حماية متكاملة",
+        strip3: "VOC-Free صديق للبيئة",
+        strip4: "إنجازات",
+        strip5: "التواصل",
+        probEyebrow: "المشكلة",
+        probTitle: "تحدي الأجواء الحارة والرطبة",
+        probSub: "في المناخات الحارة والرطبة، تعاني المباني والمنشآت المعدنية من أربعة تحديات مستمرة، مما يضطر الملاك والمقاولين لشراء عدة منتجات كيميائية منفصلة ومستوردة ترفع التكلفة وتُنتج انبعاثات ضارة.",
+        p1t: "ارتفاع أحمال التبريد",
+        p1d: "تراكم الحرارة على الأسطح والجدران يرفع استهلاك الطاقة والتكييف.",
+        p2t: "التشققات الدقيقة",
+        p2d: "تمدد وتقلص الأسطح بسبب الحرارة يسبب تشققات تتسرب منها الرطوبة.",
+        p3t: "تكوّن العفن",
+        p3d: "الرطوبة العالية تهيئ بيئة مناسبة لنمو الفطريات وتدهور المظهر والصحة.",
+        p4t: "الصدأ والتآكل",
+        p4d: "تأثر المنشآت والأسطح المعدنية بالعوامل الجوية يقلل عمرها الافتراضي.",
+        solEyebrow: "الحلّان المتكاملان",
+        solTitle: "حماية مادية ذكية من الطبيعة إلى التحليل",
+        solSub: "تجمع صوان بين الابتكار في المواد الحيوية الدائرية واستشعار حالة الأسطح بالذكاء الاصطناعي.",
+        s1n: "الحل الأول",
+        s1t: "المواد الحيوية المركّبة (4 في 1)",
+        s1d: "بديل مستدام وخالٍ من المركبات العضوية المتطايرة، مصنوع من مخلفات نباتية محلية معاد تدويرها ومستخلص اللبان العُماني.",
+        s1p1: "عزل حراري", s1p2: "إصلاح ذاتي للتشققات", s1p3: "مقاومة الصدأ", s1p4: "مقاومة العفن",
+        s2n: "الحل الثاني",
+        s2t: "تكامل الحساسات والذكاء الاصطناعي",
+        s2d: "تعمل الحساسات أولاً على استشعار وقراءة حالة الأسطح والبيئة (الحرارة والرطوبة ومؤشرات التدهور)، ثم يقوم الذكاء الاصطناعي بتحليل النتائج لتحديد الكمية المطلوبة بدقة.",
+        s2p1: "قراءة الحرارة والرطوبة", s2p2: "تحليل ذكي", s2p3: "تحديد الجرعة بدقة",
+        prodEyebrow: "أنواع المنتجات",
+        prodTitle: "صيغتان متكاملتان لكل احتياج",
+        prodSub: "صممنا منتجاتنا لتناسب التطبيق المباشر في المشاريع أو الإضافة المرنة مع الأصباغ التجارية الحالية.",
+        pr1t: "الطلاء السائل (Bio-Shield 4-in-1)",
+        pr1d: "طلاء مائي جاهز للتطبيق على الجدران والأسقف والمنشآت المعدنية، يجمع أربع وظائف حماية في طبقة واحدة.",
+        packLabel: "العبوات:", packLabel2: "العبوات:",
+        audLabel: "الفئة المستهدفة:", audLabel2: "الفئة المستهدفة:",
+        pr1pack: "5 لتر و20 لتر",
+        pr1aud: "المقاولون، المطورون العقاريون، والمنشآت الصناعية",
+        pr2t: "البودرة المضافة (Bio-Boost Additive)",
+        pr2d: "بودرة حيوية جافة تُخلط مع الأصباغ المائية الحالية لترقية أدائها الوقائي مع الحفاظ على لون وصبغ العميل المفضل.",
+        pr2pack: "250 غرام و1 كجم",
+        pr2aud: "محال ومصانع الأصباغ، والدهّانون",
+        senEyebrow: "المحاكاة التفاعلية",
+        senTitle: "نموذج الحساس الذكي (ESP32 + DHT22 + LCD)",
+        senSub: "حرّك مؤشرَي الحرارة والرطوبة لترى مباشرة كيف يحدّد النظام سُمك الطلاء السائل بالمايكرون (µm) وجرعة البودرة المضافة بالجرام لكل لتر (g/L).",
+        tempLabel: "درجة الحرارة",
+        humLabel: "الرطوبة النسبية",
+        liqDoseLabel: "سُمك الطلاء السائل",
+        powDoseLabel: "جرعة البودرة المضافة",
+        protoFallback: "ضع صورة النموذج الأولي هنا",
+        achEyebrow: "إنجازاتنا ومشاركاتنا",
+        achTitle: "محطات نفخر بها",
+        a1: "المركز الأول في يوم البحث العلمي",
+        a2: "المركز الثاني في هاكاثونات",
+        a3: "المركز الثاني في المعرض الهندسي",
+        a4: "المشاركة في عدة معارض ومؤتمرات",
+        conEyebrow: "التواصل",
+        conTitle: "تواصل مع فريق صوان",
+        copy: "© 2026 SIWAN (صوان). جميع الحقوق محفوظة."
+      },
+      en: {
+        brandName: "SIWAN | صوان",
+        navProblem: "Problem",
+        navSolution: "Solutions",
+        navProducts: "Products",
+        navSensor: "Smart Sensor",
+        navAchievements: "Achievements",
+        navContact: "Contact",
+        heroBadge: "Omani Circular Materials × Smart Sensors",
+        heroTitle: "Smart Bio-Protection..<br><span>From Omani Nature.</span>",
+        heroDesc: "We transform local plant waste and Omani frankincense extract into VOC-free protective solutions, powered by smart surface sensors and AI dosage analysis.",
+        heroCta1: "Explore Solutions",
+        heroCta2: "Contact Us",
+        logoCardTitle: "SIWAN — صوان",
+        logoCardSub: "4-in-1 Bio Coating | Powder Additive | Smart Sensing",
+        strip1: "Lab-Validated",
+        strip2: "4-in-1 Protection",
+        strip3: "VOC-Free Eco Friendly",
+        strip4: "Achievements",
+        strip5: "Contact",
+        probEyebrow: "The Problem",
+        probTitle: "Hot & Humid Climate Challenges",
+        probSub: "In hot and humid climates, buildings and metal structures face four continuous challenges, forcing owners and contractors to buy multiple separate imported chemicals that raise costs and emit VOCs.",
+        p1t: "High Cooling Loads",
+        p1d: "Heat buildup on roofs and walls drives up energy and AC consumption.",
+        p2t: "Micro-Cracks",
+        p2d: "Thermal expansion creates hairline cracks that allow moisture intrusion.",
+        p3t: "Mold Growth",
+        p3d: "High humidity fosters mold growth, degrading surfaces and indoor air.",
+        p4t: "Rust & Corrosion",
+        p4d: "Harsh weather accelerates corrosion and shortens structural lifespan.",
+        solEyebrow: "Dual Integrated Solution",
+        solTitle: "Smart Protection from Nature to Analysis",
+        solSub: "SIWAN combines circular bio-composite innovation with AI-guided surface sensing.",
+        s1n: "Solution 01",
+        s1t: "4-in-1 Bio-Composite Materials",
+        s1d: "A sustainable, VOC-free alternative formulated from upcycled local plant waste and Omani frankincense extract.",
+        s1p1: "Thermal Insulation", s1p2: "Self-Healing Cracks", s1p3: "Anti-Rust", s1p4: "Anti-Mold",
+        s2n: "Solution 02",
+        s2t: "Smart Sensors & AI Analysis",
+        s2d: "Sensors first read surface and environmental conditions (temperature, humidity, degradation cues), then AI analyzes the data to recommend the exact coating or additive dosage.",
+        s2p1: "Temp & Humidity Sensing", s2p2: "AI Analysis", s2p3: "Precision Dosage",
+        prodEyebrow: "Product Lineup",
+        prodTitle: "Two Complementary Formats",
+        prodSub: "Built for both direct project application and seamless blending with existing commercial paints.",
+        pr1t: "Liquid Coating (Bio-Shield 4-in-1)",
+        pr1d: "A ready-to-apply water-based coating for walls, roofs, and metal assets delivering four protective functions in one layer.",
+        packLabel: "Packaging:", packLabel2: "Packaging:",
+        audLabel: "Target Market:", audLabel2: "Target Market:",
+        pr1pack: "5 L & 20 L pails",
+        pr1aud: "Contractors, real estate developers, and industrial facilities",
+        pr2t: "Powder Additive (Bio-Boost Additive)",
+        pr2d: "A dry bio-powder blended into existing water-based paints to upgrade protection while keeping the customer's preferred color and brand.",
+        pr2pack: "250 g & 1 kg packs",
+        pr2aud: "Paint shops, paint manufacturers, and applicators",
+        senEyebrow: "Interactive Demo",
+        senTitle: "Smart Sensor Model (ESP32 + DHT22 + LCD)",
+        senSub: "Adjust temperature and humidity sliders to see how the system recommends liquid coating thickness in microns (µm) and powder dosage in grams per liter (g/L).",
+        tempLabel: "Temperature",
+        humLabel: "Relative Humidity",
+        liqDoseLabel: "Liquid Coating Thickness",
+        powDoseLabel: "Powder Additive Dosage",
+        protoFallback: "Place your prototype photo here",
+        achEyebrow: "Achievements & Events",
+        achTitle: "Milestones We Are Proud Of",
+        a1: "1st Place — Scientific Research Day",
+        a2: "2nd Place — Hackathons",
+        a3: "2nd Place — Engineering Exhibition",
+        a4: "Participated in Exhibitions & Conferences",
+        conEyebrow: "Contact",
+        conTitle: "Get in Touch with SIWAN",
+        copy: "© 2026 SIWAN. All rights reserved."
+      }
+    };
+
+    let currentLang = 'ar';
+    const langBtn = document.getElementById('langToggle');
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      langBtn.textContent = lang === 'ar' ? 'EN' : 'AR';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) el.innerHTML = translations[lang][key];
+      });
+    }
+    langBtn.addEventListener('click', () => applyLanguage(currentLang === 'ar' ? 'en' : 'ar'));
+
+    // Interactive ESP32 + DHT22 + LCD Simulation
+    const tempSlider = document.getElementById('tempSlider');
+    const humSlider = document.getElementById('humSlider');
+    function updateSensor() {
+      const t = Number(tempSlider.value);
+      const h = Number(humSlider.value);
+      let microns = 150;
+      let grams = 50;
+      if (t >= 35 || h >= 70) { microns = 250; grams = 100; }
+      else if (t >= 28 || h >= 55) { microns = 200; grams = 75; }
+      document.getElementById('tempVal').textContent = `${t} °C`;
+      document.getElementById('humVal').textContent = `${h} %`;
+      document.getElementById('liqDoseOut').textContent = `${microns} µm`;
+      document.getElementById('powDoseOut').textContent = `${grams} g/L`;
+      document.getElementById('lcdLine1').textContent = `T: ${t.toFixed(1)}C  H: ${h}%`;
+      document.getElementById('lcdLine2').textContent = `L:${microns}um  P:${grams}g/L`;
+    }
+    tempSlider.addEventListener('input', updateSensor);
+    humSlider.addEventListener('input', updateSensor);
+    updateSensor();
+
+    // Floating Paint Bucket Scroll Motion
+    const bucket = document.getElementById('floatingBucket');
+    window.addEventListener('scroll', () => {
+      if (window.innerWidth <= 900) return;
+      const scrollMax = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollMax > 0 ? window.scrollY / scrollMax : 0;
+      const yOffset = (progress - 0.5) * 42;
+      const tilt = Math.sin(progress * Math.PI * 3) * 14;
+      const xOffset = Math.sin(progress * Math.PI * 2) * 18;
+      bucket.style.transform = `translate3d(${xOffset}px, calc(-50% + ${yOffset}vh), 0) rotate(${tilt}deg)`;
+    }, { passive: true });
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
